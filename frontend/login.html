@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEEnema — Entrar ou Criar Conta</title>
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <header class="auth-header">
+        <a href="./index.html" class="auth-logo">SEE<span>nema</span></a>
+        <p class="auth-subtitle">Sua sala de cinema e playlist pessoal de obras</p>
+      </header>
+
+      <!-- Abas -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">
+          Entrar
+        </button>
+        <button type="button" class="auth-tab" data-tab="cadastro" role="tab" aria-selected="false">
+          Criar Conta
+        </button>
+      </div>
+
+      <!-- Caixa de Feedback (Erros / Sucesso) -->
+      <div id="auth-feedback" class="auth-feedback" role="alert"></div>
+
+      <!-- Formulário 1: Login -->
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">E-mail</label>
+          <input
+            type="email"
+            id="login-email"
+            class="form-control"
+            placeholder="voce@exemplo.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-senha">Senha</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="login-senha"
+              class="form-control"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="login-senha">
+              Mostrar
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-login" class="btn btn-primary auth-submit">
+          Entrar na Sessão
+        </button>
+      </form>
+
+      <!-- Formulário 2: Cadastro -->
+      <form id="form-cadastro" class="hidden" novalidate>
+        <div class="avatar-upload">
+          <div id="avatar-preview" class="avatar-preview">🎬</div>
+          <div class="avatar-upload-info">
+            <label for="cadastro-foto" class="avatar-upload-label">
+              Escolher foto de perfil (opcional)
+            </label>
+            <span id="avatar-filename" class="avatar-upload-hint">JPG, PNG ou WEBP</span>
+            <input type="file" id="cadastro-foto" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cadastro-nome">Nome</label>
+          <input
+            type="text"
+            id="cadastro-nome"
+            class="form-control"
+            placeholder="Como deseja ser chamado"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cadastro-email">E-mail</label>
+          <input
+            type="email"
+            id="cadastro-email"
+            class="form-control"
+            placeholder="voce@exemplo.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cadastro-senha">Senha</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="cadastro-senha"
+              class="form-control"
+              placeholder="Mínimo de 6 caracteres"
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="cadastro-senha">
+              Mostrar
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cadastro-confirmar-senha">Confirmar Senha</label>
+          <input
+            type="password"
+            id="cadastro-confirmar-senha"
+            class="form-control"
+            placeholder="Repita sua senha"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="btn-cadastro" class="btn btn-primary auth-submit">
+          Criar Conta e Entrar
+        </button>
+      </form>
+
+      <a href="./index.html" class="auth-footer-link">
+        Continuar explorando o catálogo sem login →
+      </a>
+    </section>
+  </main>
+
+  <script type="module" src="./js/pages/login.js"></script>
+</body>
+</html>

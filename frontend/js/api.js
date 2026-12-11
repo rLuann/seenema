@@ -57,11 +57,17 @@ export async function apiRequest(endpoint, options = {}) {
       auth.logout(true);
     }
 
+    console.error("Erro detalhado da API:", response.status, data);
+
     const errorMessage =
-      data?.message || data?.error || `Erro na requisição (${response.status})`;
+      data?.error?.message ||
+      data?.message ||
+      (typeof data?.error === "string" ? data.error : null) ||
+      (data ? JSON.stringify(data) : `Erro na requisição (${response.status})`);
+
     const error = new Error(errorMessage);
     error.status = response.status;
-    error.code = data?.code || null;
+    error.code = data?.error?.code || data?.code || null;
     throw error;
   }
 
@@ -73,7 +79,6 @@ export async function apiRequest(endpoint, options = {}) {
  * ========================================================= */
 
 export const authApi = {
-  // Ajuste o caminho caso sua rota de login esteja em "/auth/login" ou "/api/login"
   login: (email, senha) =>
     apiRequest("/auth/api/login", {
       method: "POST",
@@ -88,7 +93,7 @@ export const usuarioApi = {
   cadastrar: (payload) =>
     apiRequest("/api/usuario", {
       method: "POST",
-      body: payload, // Aceita objeto JSON ou FormData (com foto)
+      body: payload,
       skipAuthRedirect: true,
     }),
   atualizar: (id, payload) =>
@@ -99,20 +104,20 @@ export const usuarioApi = {
 };
 
 export const obraApi = {
-  listarTodas: () => apiRequest("/api/obra"),
-  buscarPorId: (id) => apiRequest(`/api/obra/${id}`),
+  listarTodas: () => apiRequest("/api/obras"),
+  buscarPorId: (id) => apiRequest(`/api/obras/${id}`),
   criar: (payload) =>
-    apiRequest("/api/obra", {
+    apiRequest("/api/obras", {
       method: "POST",
-      body: payload, // Aceita FormData (com imagem) ou JSON
+      body: payload,
     }),
   atualizar: (id, payload) =>
-    apiRequest(`/api/obra/${id}`, {
+    apiRequest(`/api/obras/${id}`, {
       method: "PUT",
       body: payload,
     }),
   deletar: (id) =>
-    apiRequest(`/api/obra/${id}`, {
+    apiRequest(`/api/obras/${id}`, {
       method: "DELETE",
     }),
 };

@@ -3,10 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEEnema — Teste de Conexão</title>
+  <title>SEEnema — Sua Sala de Cinema</title>
   <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/components.css" />
 </head>
 <body>
- 
+  <header id="navbar-root"></header>
+
+  <main class="container">
+    <!-- Hero / Ações Rápidas -->
+    <section class="catalog-hero">
+      <div>
+        <h1>Sua Sala de Cinema Pessoal</h1>
+        <p>
+          Organize os filmes e séries que você já assistiu, monte sua fila para as próximas sessões e dê suas notas de 1 a 5 estrelas.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" id="btn-abrir-roleta" class="btn btn-secondary">
+          🎲 O que assistir hoje?
+        </button>
+        <button type="button" id="btn-abrir-nova-obra" class="btn btn-primary hidden">
+          + Adicionar Obra
+        </button>
+      </div>
+    </section>
+
+    <!-- Prateleiras Pessoais (Exibidas quando logado) -->
+    <section id="minhas-prateleiras" class="shelves-wrapper hidden"></section>
+
+    <!-- Filtros do Catálogo -->
+    <section class="filter-section">
+      <div class="filter-top">
+        <input
+          type="search"
+          id="busca-titulo"
+          class="form-control"
+          placeholder="Buscar filme ou série pelo título..."
+        />
+        <select id="filtro-status" class="form-control">
+          <option value="todos">Todos os status</option>
+          <option value="Assistido">Assistidos</option>
+          <option value="Assistindo">Assistindo</option>
+          <option value="Quero assistir">Quero assistir</option>
+          <option value="Reassistindo">Reassistindo</option>
+          <option value="sem_status">Ainda não marcados</option>
+        </select>
+      </div>
+
+      <div id="filtro-generos" class="genre-chips"></div>
+    </section>
+
+    <!-- Grade Geral de Obras -->
+    <section>
+      <div class="shelf-header">
+        <h2 class="shelf-title">
+          Catálogo Geral <span id="contador-catalogo" class="shelf-count">0</span>
+        </h2>
+      </div>
+      <div id="catalogo-grid" class="obras-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal 1: Roleta de Sessão ("O que assistir hoje?") -->
+  <div id="modal-roleta" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">🎲 Roleta de Sessão</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-roleta">&times;</button>
+      </div>
+
+      <p style="color: var(--texto-secundario); font-size: 0.9rem; margin-bottom: 1rem;">
+        Sorteia um título da sua lista <strong>Quero assistir</strong> (ou do catálogo ainda não visto).
+      </p>
+
+      <div class="form-group">
+        <label class="form-label" for="roleta-genero">Filtrar por gênero (opcional)</label>
+        <select id="roleta-genero" class="form-control">
+          <option value="">Qualquer gênero</option>
+        </select>
+      </div>
+
+      <button type="button" id="btn-sortear-obra" class="btn btn-primary" style="width: 100%;">
+        Sortear Obra para Hoje
+      </button>
+
+      <div id="roleta-resultado"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Cadastrar Nova Obra e Gêneros -->
+  <div id="modal-nova-obra" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">+ Cadastrar Obra no Catálogo</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-nova-obra">&times;</button>
+      </div>
+
+      <form id="form-nova-obra">
+        <div class="form-group">
+          <label class="form-label" for="obra-titulo">Título *</label>
+          <input type="text" id="obra-titulo" class="form-control" placeholder="Ex.: Interestelar" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="obra-tipo">Tipo *</label>
+            <select id="obra-tipo" class="form-control" required>
+              <option value="Filme">Filme</option>
+              <option value="Série">Série</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="obra-ano">Ano de Lançamento</label>
+            <input type="number" id="obra-ano" class="form-control" placeholder="Ex.: 2014" min="1888" max="2035" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="obra-sinopse">Sinopse *</label>
+          <textarea id="obra-sinopse" class="form-control" rows="3" placeholder="Breve descrição da obra..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="obra-imagem">Pôster / Capa (opcional)</label>
+          <input type="file" id="obra-imagem" class="form-control" accept="image/*" />
+        </div>
+
+        <!-- Seleção ou Criação Rápida de Gênero -->
+        <div class="form-group">
+          <label class="form-label">Gêneros</label>
+          <div id="obra-generos-checkboxes" class="checkbox-grid"></div>
+
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.65rem;">
+            <input
+              type="text"
+              id="novo-genero-nome"
+              class="form-control"
+              placeholder="Criar novo gênero (ex.: Ficção Científica)"
+            />
+            <button type="button" id="btn-criar-genero" class="btn btn-secondary">Criar</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="obra-status-inicial">Adicionar à minha lista como (opcional)</label>
+          <select id="obra-status-inicial" class="form-control">
+            <option value="">Não adicionar agora</option>
+            <option value="Quero assistir">Quero assistir</option>
+            <option value="Assistindo">Assistindo</option>
+            <option value="Assistido">Assistido</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btn-salvar-obra" class="btn btn-primary" style="width: 100%;">
+          Salvar Obra
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/home.js"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import "dotenv/config";
+import path from "path";
 import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import obrasRoutes from "./obras/obras.routes";
@@ -22,7 +23,8 @@ app.use(cors({
   allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
-app.use(express.json()); 
+app.use(express.json());
+app.use("/uploads", express.static(path.resolve(__dirname, "../uploads"))); 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/auth", authRoutes);
 app.use(obrasRoutes);
