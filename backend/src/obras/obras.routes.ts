@@ -1,6 +1,7 @@
 import { Router } from "express";
 import * as obrasController from "./obras.controller";
 import { requireAuth } from "../auth/auth.middleware";
+import { upload } from "../uploads";
 
 const router = Router();
 
@@ -79,7 +80,7 @@ router.get("/api/obras/:id", obrasController.getById);
  *       401:
  *         description: Não autorizado (Token JWT ausente ou inválido)
  */
-router.post("/api/obras", requireAuth, obrasController.create);
+router.post("/api/obras", upload.single("poster"), requireAuth, obrasController.create);
 
 /**
  * @swagger
@@ -116,7 +117,7 @@ router.post("/api/obras", requireAuth, obrasController.create);
  *             schema:
  *               $ref: '#/components/schemas/ErroPadrao'
  */
-router.put("/api/obras/:id", obrasController.update);
+router.put("/api/obras/:id", upload.single("poster"), obrasController.update);
 
 /**
  * @swagger

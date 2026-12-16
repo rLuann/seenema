@@ -104,7 +104,7 @@
       <form id="form-nova-obra">
         <div class="form-group">
           <label class="form-label" for="obra-titulo">Título *</label>
-          <input type="text" id="obra-titulo" class="form-control" placeholder="Ex.: Interestelar" required />
+          <input type="text" id="obra-titulo" class="form-control" placeholder="Ex.: De Volta para o Futuro" required />
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
@@ -118,7 +118,20 @@
 
           <div class="form-group">
             <label class="form-label" for="obra-ano">Ano de Lançamento</label>
-            <input type="number" id="obra-ano" class="form-control" placeholder="Ex.: 2014" min="1888" max="2035" />
+            <input type="number" id="obra-ano" class="form-control" placeholder="Ex.: 1985" min="1888" max="2035" />
+          </div>
+        </div>
+
+        <!-- Campos extras exibidos automaticamente quando Tipo = Série -->
+        <div id="campos-serie" class="hidden" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="obra-temporada">Temporada</label>
+            <input type="number" id="obra-temporada" class="form-control" placeholder="Ex.: 1" min="1" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="obra-episodios">Nº de Episódios</label>
+            <input type="number" id="obra-episodios" class="form-control" placeholder="Ex.: 26" min="1" />
           </div>
         </div>
 

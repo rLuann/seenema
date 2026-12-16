@@ -290,6 +290,17 @@ document.getElementById("btn-sortear-obra").addEventListener("click", () => {
  * Modal 2: Cadastro de Nova Obra e Gênero
  * ========================================================= */
 
+const selectTipoObra = document.getElementById("obra-tipo");
+const camposSerie = document.getElementById("campos-serie");
+
+selectTipoObra?.addEventListener("change", () => {
+  if (selectTipoObra.value === "Série") {
+    camposSerie?.classList.remove("hidden");
+  } else {
+    camposSerie?.classList.add("hidden");
+  }
+});
+
 btnAbrirNovaObra?.addEventListener("click", () => {
   document.getElementById("modal-nova-obra").classList.remove("hidden");
 });
@@ -315,9 +326,11 @@ document.getElementById("form-nova-obra").addEventListener("submit", async (e) =
 
   const titulo = document.getElementById("obra-titulo").value.trim();
   const tipo = document.getElementById("obra-tipo").value;
-  const ano = document.getElementById("obra-ano").value;
+  const anoLancamento = document.getElementById("obra-ano").value;
+  const numTemporada = document.getElementById("obra-temporada")?.value;
+  const numEpisodios = document.getElementById("obra-episodios")?.value;
   const sinopse = document.getElementById("obra-sinopse").value.trim();
-  const arquivoImagem = document.getElementById("obra-imagem").files?.[0] || null;
+  const arquivoPoster = document.getElementById("obra-imagem").files?.[0] || null;
   const statusInicial = document.getElementById("obra-status-inicial").value;
 
   const generosSelecionados = Array.from(
@@ -330,24 +343,28 @@ document.getElementById("form-nova-obra").addEventListener("submit", async (e) =
 
   try {
     let payload;
-    if (arquivoImagem) {
+    if (arquivoPoster) {
       payload = new FormData();
       payload.append("titulo", titulo);
       payload.append("tipo", tipo);
       payload.append("sinopse", sinopse);
-      if (ano) payload.append("ano", ano);
-      payload.append("imagem", arquivoImagem);
+      if (anoLancamento) payload.append("ano_lancamento", anoLancamento);
+      if (tipo === "Série" && numTemporada) payload.append("num_temporada", numTemporada);
+      if (tipo === "Série" && numEpisodios) payload.append("num_episodios", numEpisodios);
+      payload.append("poster", arquivoPoster);
     } else {
       payload = {
         titulo,
         tipo,
         sinopse,
-        ...(ano ? { ano: Number(ano) } : {}),
+        ...(anoLancamento ? { ano_lancamento: Number(anoLancamento) } : {}),
+        ...(tipo === "Série" && numTemporada ? { num_temporada: Number(numTemporada) } : {}),
+        ...(tipo === "Série" && numEpisodios ? { num_episodios: Number(numEpisodios) } : {}),
       };
     }
 
-    const novaObra = await obraApi.criar(payload);
-    const idObraCriada = Number(novaObra.id_obra);
+    const resposta = await obraApi.criar(payload);
+    const idObraCriada = Number(resposta.obra?.id_obra ?? resposta.id_obra);
 
     // Vincula os gêneros marcados em paralelo
     if (generosSelecionados.length > 0 && idObraCriada) {
@@ -366,6 +383,7 @@ document.getElementById("form-nova-obra").addEventListener("submit", async (e) =
     renderizarTudo();
 
     e.target.reset();
+    camposSerie?.classList.add("hidden");
     document.getElementById("modal-nova-obra").classList.add("hidden");
     showToast(`"${titulo}" adicionado ao catálogo!`, "success");
   } catch (err) {
