@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes da Obra — SEEnema</title>
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/obra.css" />
+</head>
+<body>
+  <header id="navbar-root"></header>
+
+  <main class="container">
+    <a href="./index.html" class="back-link">← Voltar ao catálogo</a>
+
+    <section id="obra-detalhes-container">
+      <div class="empty-state">
+        <p>Carregando detalhes da obra...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Edição da Obra -->
+  <div id="modal-editar-obra" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Editar Obra</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-editar-obra">&times;</button>
+      </div>
+
+      <form id="form-editar-obra">
+        <div class="form-group">
+          <label class="form-label" for="edit-titulo">Título *</label>
+          <input type="text" id="edit-titulo" class="form-control" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-tipo">Tipo *</label>
+            <select id="edit-tipo" class="form-control" required>
+              <option value="Filme">Filme</option>
+              <option value="Série">Série</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-ano">Ano de Lançamento</label>
+            <input type="number" id="edit-ano" class="form-control" min="1888" max="2035" />
+          </div>
+        </div>
+
+        <div id="edit-campos-serie" class="form-row-2 hidden">
+          <div class="form-group">
+            <label class="form-label" for="edit-temporada">Temporada</label>
+            <input type="number" id="edit-temporada" class="form-control" min="1" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-episodios">Nº de Episódios</label>
+            <input type="number" id="edit-episodios" class="form-control" min="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-sinopse">Sinopse *</label>
+          <textarea id="edit-sinopse" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-poster">Trocar Pôster / Capa (opcional)</label>
+          <input type="file" id="edit-poster" class="form-control" accept="image/*" />
+          <small class="form-hint">
+            Deixe em branco para manter o pôster atual.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Gêneros</label>
+          <div id="edit-generos-checkboxes" class="checkbox-grid"></div>
+        </div>
+
+        <button type="submit" id="btn-salvar-edicao" class="btn btn-primary btn-full">
+          Salvar Alterações
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/obra.js"></script>
+</body>
+</html>
