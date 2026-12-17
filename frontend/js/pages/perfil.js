@@ -58,13 +58,11 @@ function calcularEstatisticas(obras) {
         ).toFixed(1)
       : null;
 
-  // Distribuição de estrelas (5 até 1)
   const contagemEstrelas = [5, 4, 3, 2, 1].map((estrela) => {
     const qtd = avaliadas.filter((o) => Number(o.meuStatus.nota) === estrela).length;
     return { estrela, qtd };
   });
 
-  // Top gêneros nas obras da lista do usuário
   const mapaGeneros = new Map();
   for (const obra of naLista) {
     for (const g of obra.generos || []) {
@@ -237,10 +235,6 @@ function renderPagina() {
     </section>
   `;
 }
-
-/* =========================================================
- * Interações na Página (Abas, Estrelas e Status)
- * ========================================================= */
 
 document.addEventListener("click", async (e) => {
   const tabBtn = e.target.closest("[data-tab]");

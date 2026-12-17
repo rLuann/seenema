@@ -11,7 +11,6 @@
   <header id="navbar-root"></header>
 
   <main class="container">
-    <!-- Hero / Ações Rápidas -->
     <section class="catalog-hero">
       <div>
         <h1>Sua Sala de Cinema Pessoal</h1>
@@ -30,10 +29,9 @@
       </div>
     </section>
 
-    <!-- Prateleiras Pessoais (Exibidas quando logado) -->
+
     <section id="minhas-prateleiras" class="shelves-wrapper hidden"></section>
 
-    <!-- Filtros do Catálogo -->
     <section class="filter-section">
       <div class="filter-top">
         <input
@@ -55,7 +53,6 @@
       <div id="filtro-generos" class="genre-chips"></div>
     </section>
 
-    <!-- Grade Geral de Obras -->
     <section>
       <div class="shelf-header">
         <h2 class="shelf-title">
@@ -66,7 +63,6 @@
     </section>
   </main>
 
-  <!-- Modal 1: Roleta de Sessão ("O que assistir hoje?") -->
   <div id="modal-roleta" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
@@ -93,7 +89,6 @@
     </div>
   </div>
 
-  <!-- Modal 2: Cadastrar Nova Obra e Gêneros -->
   <div id="modal-nova-obra" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
@@ -122,7 +117,6 @@
           </div>
         </div>
 
-        <!-- Campos extras exibidos automaticamente quando Tipo = Série -->
         <div id="campos-serie" class="hidden" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
           <div class="form-group">
             <label class="form-label" for="obra-temporada">Temporada</label>
@@ -145,7 +139,6 @@
           <input type="file" id="obra-imagem" class="form-control" accept="image/*" />
         </div>
 
-        <!-- Seleção ou Criação Rápida de Gênero -->
         <div class="form-group">
           <label class="form-label">Gêneros</label>
           <div id="obra-generos-checkboxes" class="checkbox-grid"></div>

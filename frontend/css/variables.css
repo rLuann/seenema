@@ -1,33 +1,33 @@
 :root {
-  /* Fundos e Superfícies */
+  /* fundos */
   --bg-onyx: #0a0a0c;
   --surface-1: #141216;
   --surface-2: #1e1a22;
   --surface-hover: #26212b;
 
-  /* Identidade Bordô */
+  /* uma coisa meio bordô */
   --bordo-veludo: #7a1c2e;
   --bordo-carmesim: #9e243b;
   --vinho-sombrio: #3d121c;
   --bordo-glow: rgba(158, 36, 59, 0.28);
 
-  /* Destaques e Avaliações */
+  /* avaliações */
   --dourado-oscar: #e5a93c;
   --dourado-hover: #f2bc57;
   --estrela-vazia: #2e2930;
 
-  /* Tipografia */
+  /* cor dos textos */
   --texto-principal: #f4f1f2;
   --texto-secundario: #a39ba0;
   --texto-mudo: #635b60;
 
-  /* Status Semânticos */
+  /* status */
   --status-assistido: #2e7d5b;
   --status-assistindo: #d9822b;
   --status-quero: #b8324f;
   --erro: #d9434f;
 
-  /* Bordas, Raios e Sombras */
+  /* bordas, raios e sombras */
   --borda-sutil: rgba(244, 241, 242, 0.08);
   --borda-bordo: rgba(158, 36, 59, 0.45);
   --radius-sm: 6px;
@@ -36,7 +36,7 @@
   --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.65);
   --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.85);
 
-  /* Layout e Fontes */
+  /* layout e fontes */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --container-max: 1280px;
   --transition-fast: 0.18s ease;

@@ -11,7 +11,6 @@ const filtros = {
 
 const isLogged = auth.isAuthenticated();
 
-/* Inicialização */
 renderNavbar("home");
 
 const btnAbrirNovaObra = document.getElementById("btn-abrir-nova-obra");
@@ -28,10 +27,6 @@ async function init() {
     showToast(`Erro ao carregar catálogo: ${err.message}`, "error");
   }
 }
-
-/* =========================================================
- * Renderização das Prateleiras Pessoais e Catálogo
- * ========================================================= */
 
 function renderizarTudo() {
   const obras = store.getObrasEnriquecidas();
@@ -126,7 +121,6 @@ function renderFiltrosDeGenero() {
   const roletaSelect = document.getElementById("roleta-genero");
   const checkboxesContainer = document.getElementById("obra-generos-checkboxes");
 
-  // Chips da barra de filtro
   chipsContainer.innerHTML = `
     <button type="button" class="genre-chip ${filtros.generoId === null ? "active" : ""}" data-genero="">
       Todos
@@ -146,7 +140,6 @@ function renderFiltrosDeGenero() {
       .join("")}
   `;
 
-  // Select da Roleta
   roletaSelect.innerHTML = `
     <option value="">Qualquer gênero</option>
     ${store.generos
@@ -154,7 +147,6 @@ function renderFiltrosDeGenero() {
       .join("")}
   `;
 
-  // Checkboxes do Modal de Cadastro de Obra
   checkboxesContainer.innerHTML =
     store.generos.length > 0
       ? store.generos
@@ -170,12 +162,7 @@ function renderFiltrosDeGenero() {
       : `<span style="font-size: 0.82rem; color: var(--texto-mudo);">Nenhum gênero cadastrado ainda. Crie um abaixo!</span>`;
 }
 
-/* =========================================================
- * Delegação de Eventos (Estrelas e Seletor de Status)
- * ========================================================= */
-
 document.addEventListener("click", async (e) => {
-  // Clique nas estrelas (1 a 5)
   const starBtn = e.target.closest("[data-action='rate']");
   if (starBtn) {
     const idObra = Number(starBtn.dataset.idObra);
@@ -191,7 +178,6 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  // Clique nos chips de filtro de gênero
   const genreChip = e.target.closest(".genre-chip");
   if (genreChip) {
     const val = genreChip.dataset.genero;
@@ -201,7 +187,6 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  // Fechar modais
   const closeBtn = e.target.closest("[data-close-modal]");
   if (closeBtn) {
     document.getElementById(closeBtn.dataset.closeModal)?.classList.add("hidden");
@@ -209,7 +194,6 @@ document.addEventListener("click", async (e) => {
 });
 
 document.addEventListener("change", async (e) => {
-  // Alteração do select de status no card
   const statusSelect = e.target.closest("[data-action='status']");
   if (statusSelect) {
     const idObra = Number(statusSelect.dataset.idObra);
@@ -232,10 +216,6 @@ document.addEventListener("change", async (e) => {
   }
 });
 
-/* =========================================================
- * Filtros de Busca e Status
- * ========================================================= */
-
 document.getElementById("busca-titulo").addEventListener("input", (e) => {
   filtros.busca = e.target.value;
   renderizarTudo();
@@ -245,10 +225,6 @@ document.getElementById("filtro-status").addEventListener("change", (e) => {
   filtros.status = e.target.value;
   renderizarTudo();
 });
-
-/* =========================================================
- * Modal 1: Roleta ("O que assistir hoje?")
- * ========================================================= */
 
 document.getElementById("btn-abrir-roleta").addEventListener("click", () => {
   document.getElementById("roleta-resultado").innerHTML = "";
@@ -285,10 +261,6 @@ document.getElementById("btn-sortear-obra").addEventListener("click", () => {
     </div>
   `;
 });
-
-/* =========================================================
- * Modal 2: Cadastro de Nova Obra e Gênero
- * ========================================================= */
 
 const selectTipoObra = document.getElementById("obra-tipo");
 const camposSerie = document.getElementById("campos-serie");
@@ -366,14 +338,12 @@ document.getElementById("form-nova-obra").addEventListener("submit", async (e) =
     const resposta = await obraApi.criar(payload);
     const idObraCriada = Number(resposta.obra?.id_obra ?? resposta.id_obra);
 
-    // Vincula os gêneros marcados em paralelo
     if (generosSelecionados.length > 0 && idObraCriada) {
       await Promise.all(
         generosSelecionados.map((idGen) => obraGeneroApi.vincular(idObraCriada, idGen))
       );
     }
 
-    // Registra o status inicial se o usuário escolheu
     if (statusInicial && idObraCriada) {
       await store.salvarStatusENota(idObraCriada, statusInicial, null);
     }

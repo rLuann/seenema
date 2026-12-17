@@ -191,10 +191,6 @@ function renderDetalhes() {
   `;
 }
 
-/* =========================================================
- * Eventos da Página (Status, Estrelas, Edição e Exclusão)
- * ========================================================= */
-
 document.addEventListener("change", async (e) => {
   if (e.target.id === "detail-status-select") {
     const valor = e.target.value;

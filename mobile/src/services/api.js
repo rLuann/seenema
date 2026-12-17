@@ -1,7 +1,4 @@
 import { auth } from "./auth";
-
-// Troque pelo IPv4 do seu PC (rode `ipconfig` no PowerShell).
-// Se for testar só no navegador do mesmo PC, pode usar "http://localhost:3000".
 export const API_BASE_URL = "https://large-clocks-chew.loca.lt";
 
 export function resolveMediaUrl(filePath) {
@@ -79,10 +76,6 @@ export async function apiRequest(endpoint, options = {}) {
 
   return data;
 }
-
-/* =========================================================
- * Endpoints mapeados por entidade do Backend
- * ========================================================= */
 
 export const authApi = {
   login: (email, senha) =>

@@ -1,7 +1,4 @@
-/* =========================================================
- * Tela de Autenticação (Login e Cadastro)
- * ========================================================= */
-
+/* autenticaçãp */
 .auth-page {
   min-height: 100vh;
   display: flex;
@@ -50,7 +47,6 @@
   color: var(--texto-secundario);
 }
 
-/* Seletor de Abas (Entrar / Criar Conta) */
 .auth-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -83,7 +79,6 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-/* Alerta inline de erro ou sucesso */
 .auth-feedback {
   display: none;
   padding: 0.75rem 0.95rem;
@@ -109,7 +104,6 @@
   color: #a9e5c9;
 }
 
-/* Campo de senha com botão mostrar/ocultar */
 .password-wrapper {
   position: relative;
   display: flex;
@@ -136,7 +130,6 @@
   color: var(--texto-principal);
 }
 
-/* Upload e Preview de Avatar no Cadastro */
 .avatar-upload {
   display: flex;
   align-items: center;
@@ -217,10 +210,6 @@
   display: none !important;
 }
 
-/* =========================================================
- * Navbar Logada, Vitrine, Cards de Pôster e Modais
- * ========================================================= */
-
 .nav-user {
   display: inline-flex;
   align-items: center;
@@ -250,7 +239,7 @@
   color: var(--texto-principal);
 }
 
-/* Banner / Cabeçalho da Vitrine */
+/* cabeçalho da vitrine */
 .catalog-hero {
   margin: 2rem 0 1.75rem;
   padding: 2rem;
@@ -285,7 +274,6 @@
   gap: 0.75rem;
 }
 
-/* Prateleiras Pessoais (Playlists Horizontais) */
 .shelves-wrapper {
   display: flex;
   flex-direction: column;
@@ -325,7 +313,7 @@
   padding-bottom: 0.65rem;
 }
 
-/* Barra de Filtros e Busca */
+/* filtros */
 .filter-section {
   background: var(--surface-1);
   border: 1px solid var(--borda-sutil);
@@ -378,7 +366,6 @@
   color: var(--texto-principal);
 }
 
-/* Grade Principal de Obras */
 .obras-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
@@ -502,7 +489,6 @@
   gap: 0.5rem;
 }
 
-/* Estrelas Douradas Interativas */
 .star-rating {
   display: flex;
   align-items: center;
@@ -555,7 +541,6 @@
   color: var(--bordo-carmesim);
 }
 
-/* Estado Vazio */
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
@@ -566,7 +551,6 @@
   color: var(--texto-secundario);
 }
 
-/* Modais (Roleta e Cadastro de Obra) */
 .modal-backdrop {
   position: fixed;
   inset: 0;

@@ -74,10 +74,6 @@ export async function apiRequest(endpoint, options = {}) {
   return data;
 }
 
-/* =========================================================
- * Endpoints mapeados por entidade do Backend
- * ========================================================= */
-
 export const authApi = {
   login: (email, senha) =>
     apiRequest("/auth/api/login", {

@@ -18,7 +18,7 @@ import { colors } from "../theme/colors";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginScreen() {
-  const [modo, setModo] = useState("login"); // "login" | "cadastro"
+  const [modo, setModo] = useState("login"); 
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -75,7 +75,7 @@ export default function LoginScreen() {
           return;
         }
 
-        // Tenta entrar automaticamente após o cadastro
+      
         try {
           const loginResp = await authApi.login(email.trim(), senha);
           const token = loginResp?.token ?? loginResp?.accessToken;
@@ -86,7 +86,7 @@ export default function LoginScreen() {
             return;
           }
         } catch {
-          // Se precisar entrar manualmente, muda para aba login
+          
         }
 
         setModo("login");

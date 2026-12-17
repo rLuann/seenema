@@ -127,7 +127,7 @@
   color: #ffffff;
 }
 
-/* Layout interno do Modal de Edição */
+/* modal de edição */
 .form-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

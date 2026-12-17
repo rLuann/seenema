@@ -233,7 +233,6 @@ export default function CatalogoScreen({ navigation }) {
         />
       )}
 
-      {/* Modal da Roleta */}
       <Modal
         visible={modalRoleta}
         transparent

@@ -1,7 +1,6 @@
 import { authApi, usuarioApi } from "../api.js";
 import { auth } from "../auth.js";
 
-// Se já estiver logado, redireciona direto para a vitrine
 if (auth.isAuthenticated()) {
   window.location.href = "./index.html";
 }
@@ -30,7 +29,6 @@ function setLoading(button, isLoading, defaultText, loadingText) {
   button.textContent = isLoading ? loadingText : defaultText;
 }
 
-/* 1. Alternância entre Abas (Entrar / Criar Conta) */
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     clearFeedback();
@@ -53,7 +51,6 @@ tabs.forEach((tab) => {
   });
 });
 
-/* 2. Mostrar / Ocultar Senha */
 document.querySelectorAll(".toggle-password").forEach((btn) => {
   btn.addEventListener("click", () => {
     const input = document.getElementById(btn.dataset.target);
@@ -65,7 +62,6 @@ document.querySelectorAll(".toggle-password").forEach((btn) => {
   });
 });
 
-/* 3. Pré-visualização da Foto de Perfil */
 inputFoto.addEventListener("change", () => {
   const file = inputFoto.files?.[0];
   if (!file) {
@@ -82,7 +78,6 @@ inputFoto.addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 
-/* 4. Envio do Formulário de Login */
 formLogin.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearFeedback();
@@ -113,7 +108,6 @@ formLogin.addEventListener("submit", async (e) => {
   }
 });
 
-/* 5. Envio do Formulário de Cadastro (com Login Automático) */
 formCadastro.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearFeedback();
@@ -149,7 +143,6 @@ formCadastro.addEventListener("submit", async (e) => {
       payload.append("nome", nome);
       payload.append("email", email);
       payload.append("senha", senha);
-      // Nota: ajuste "foto" caso o upload.single(...) do multer no backend use outro nome de campo
       payload.append("foto", arquivoFoto);
     } else {
       payload = { nome, email, senha };
@@ -157,7 +150,6 @@ formCadastro.addEventListener("submit", async (e) => {
 
     const novoUsuario = await usuarioApi.cadastrar(payload);
 
-    // Autentica automaticamente logo após criar a conta no PostgreSQL
     const loginRes = await authApi.login(email, senha);
     auth.saveSession(loginRes.token, loginRes.usuario || novoUsuario);
 

@@ -69,7 +69,6 @@ export const store = {
     let statusFinal = statusDesejado ?? existente?.status ?? "Assistido";
     const notaFinal = notaDesejada !== undefined ? notaDesejada : (existente?.nota ?? null);
 
-    // Regra de consistência: se deu nota e ainda não assistiu, marca como "Assistido"
     if (notaFinal !== null && (!existente || statusFinal === "Quero assistir")) {
       statusFinal = "Assistido";
     }
@@ -120,7 +119,6 @@ export const store = {
     const todas = this.getObrasEnriquecidas();
     let candidatas = todas.filter((o) => o.meuStatus?.status === "Quero assistir");
 
-    // Se a fila pessoal estiver vazia, sorteia entre obras ainda não assistidas do catálogo
     if (candidatas.length === 0) {
       candidatas = todas.filter((o) => o.meuStatus?.status !== "Assistido");
     }
